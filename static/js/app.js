@@ -74,18 +74,38 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const loadNutrition = async () => {
-        const res = await fetch('/api/recipes');
-        const recipes = await res.json();
-        document.getElementById('recipes-container').innerHTML = recipes.map(r => `
-            <div class="card" style="background:rgba(99,102,241,0.1)">
-                <h3 style="margin:0">${r.name}</h3>
-                <div style="margin: 10px 0;">
-                    <span class="badge-pro" style="background:var(--success)">${r.time}</span>
-                    <span class="badge-pro">${r.goal}</span>
+        // Load Recipes
+        const resRecipes = await fetch('/api/recipes');
+        const recipes = await resRecipes.json();
+        const recipeContainer = document.getElementById('recipes-container');
+        if (recipeContainer) {
+            recipeContainer.innerHTML = recipes.map(r => `
+                <div class="card" style="background:rgba(99,102,241,0.1)">
+                    <h3 style="margin:0">${r.name}</h3>
+                    <div style="margin: 10px 0;">
+                        <span class="badge-pro" style="background:var(--success)">${r.time}</span>
+                        <span class="badge-pro">${r.goal}</span>
+                    </div>
+                    <p class="text-light">${r.desc}</p>
                 </div>
-                <p class="text-light">${r.desc}</p>
-            </div>
-        `).join('');
+            `).join('');
+        }
+
+        // Load Nutrition Tips
+        const resTips = await fetch('/api/nutrition-tips');
+        const tips = await resTips.json();
+        const tipsContainer = document.getElementById('nutrition-tips-container');
+        if (tipsContainer) {
+            tipsContainer.innerHTML = tips.map(tip => `
+                <div class="card" style="background:rgba(99,102,241,0.05); border-color:var(--primary); padding: 20px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <h4 style="margin:0; color:var(--primary)">${tip.title}</h4>
+                        <span class="badge-pro" style="font-size:0.7rem;">${tip.category}</span>
+                    </div>
+                    <p class="text-light" style="margin:0; font-size:0.9rem;">${tip.text}</p>
+                </div>
+            `).join('');
+        }
     };
 
     const loadMeds = async () => {

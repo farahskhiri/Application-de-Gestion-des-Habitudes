@@ -54,18 +54,23 @@ RECIPES = [
     {"name": "Saumon Vapeur", "time": "15 min", "goal": "Muscle", "desc": "Oméga-3 essentiels : Pavé de saumon, brocolis et riz complet."}
 ]
 
-HELP_TIPS = [
-    {"category": "Nutrition 🍽️", "title": "Assiette équilibrée", "text": "Répartition idéale : 1/2 légumes, 1/4 protéines, 1/4 glucides et une touche de bonnes graisses."},
-    {"category": "Hydratation 💧", "title": "Conseils hydratation", "text": "Buvez 2L d'eau par jour. Rappel : un grand verre au réveil et un avant chaque repas."},
-    {"category": "Timing ⏰", "title": "Timing des repas", "text": "Mangez des glucides lents 2-3h avant le sport. Privilégiez les protéines 30-60 min après."},
-    {"category": "Snacks 🍎", "title": "Snacks sains", "text": "Évitez les produits industriels. Optez pour des amandes, un fruit ou un yaourt grec."},
-    {"category": "Alertes ⚠️", "title": "Erreurs courantes", "text": "Sauter les repas ralentit le métabolisme. Évitez le sucre ajouté et le grignotage tardif."},
-    {"category": "Objectifs 🔥", "title": "Nutrition ciblée", "text": "Perte : déficit léger. Maintien : équilibre. Muscle : surplus protéiné léger."},
-    {"category": "Sport 🏋️", "title": "Avant / Après sport", "text": "Avant : Énergie (banane). Après : Récupération (œuf, fromage blanc, poulet)."},
-    {"category": "Portions 🧂", "title": "Contrôle des portions", "text": "Utilisez votre main : paume pour protéines, poing pour légumes, pouce pour graisses."},
-    {"category": "Calories 📊", "title": "Calories simplifiées", "text": "Ne comptez pas tout. Écoutez votre faim et privilégiez la qualité nutritionnelle."},
-    {"category": "Conseils 🌱", "title": "Conseils personnalisés", "text": "Adaptez vos apports à votre niveau d'activité. Plus vous bougez, plus vous mangez."}
+NUTRITION_TIPS = [
+    {"category": "Assiette 🍽️", "title": "Équilibre idéal", "text": "1/2 légumes, 1/4 protéines, 1/4 glucides."},
+    {"category": "Hydratation 💧", "title": "Eau & Rappels", "text": "2L/jour. Un verre au réveil et avant chaque repas."},
+    {"category": "Timing ⏰", "title": "Rythme idéal", "text": "Glucides 2h avant le sport, protéines 1h après."},
+    {"category": "Snacks 🍎", "title": "Alternatives", "text": "Amandes ou fruits au lieu des snacks industriels."},
+    {"category": "Alertes ⚠️", "title": "À éviter", "text": "Sucre ajouté, sauter des repas, grignotage tardif."},
+    {"category": "Objectifs 🔥", "title": "Stratégie", "text": "Perte: déficit. Muscle: surplus protéiné."},
+    {"category": "Sport 🏋️", "title": "Récupération", "text": "Banane avant, œuf ou poulet après séance."},
+    {"category": "Portions 🧂", "title": "Mesure visuelle", "text": "Paume = protéines, Poing = légumes."},
+    {"category": "Calories 📊", "title": "Focus Qualité", "text": "Privilégiez la densité nutritionnelle au calcul."},
+    {"category": "Profil 🌱", "title": "Personnalisé", "text": "Adaptez vos apports selon votre activité réelle."}
 ]
+
+@app.route('/api/nutrition-tips', methods=['GET'])
+def get_nutrition_tips():
+    return jsonify(NUTRITION_TIPS)
+
 
 @app.route('/api/help', methods=['GET'])
 def get_help():
