@@ -40,17 +40,17 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="habit-card">
                 <div class="habit-info">
                     <h3>${habit.name}</h3>
-                    <p>Cible: <b>${habit.goal}</b></p>
+                    <p>Objectif: <b>${habit.goal}</b></p>
                     <div class="stats">
-                        <div class="stat-item" style="color:var(--accent)">🔥 ${habit.streak} jours</div>
-                        <div class="stat-item">🚀 ${habit.weekly_rate.toFixed(0)}% score</div>
+                        <div class="stat-item" style="color:var(--accent)"><i class="fas fa-fire"></i> ${habit.streak} jours</div>
+                        <div class="stat-item"><i class="fas fa-chart-line"></i> ${habit.weekly_rate.toFixed(0)}% score</div>
                     </div>
                 </div>
                 <div class="actions">
-                    <button onclick="showHistory('${habit.id}', '${habit.name.replace(/'/g, "\\'")}')" class="btn-icon">📅</button>
-                    <button onclick="deleteHabit('${habit.id}')" class="btn-icon">🗑️</button>
+                    <button onclick="showHistory('${habit.id}', '${habit.name.replace(/'/g, "\\'")}')" class="btn-icon" title="Historique"><i class="fas fa-calendar-alt"></i></button>
+                    <button onclick="deleteHabit('${habit.id}')" class="btn-icon btn-delete" title="Supprimer"><i class="fas fa-trash-alt"></i></button>
                     <button onclick="toggleHabit('${habit.id}')" class="complete-btn ${habit.completed_today ? 'done' : ''}">
-                        ${habit.completed_today ? 'Annuler ✓' : 'Valider'}
+                        ${habit.completed_today ? '<i class="fas fa-undo"></i> Annuler' : '<i class="fas fa-check-circle"></i> Valider'}
                     </button>
                 </div>
             </div>
