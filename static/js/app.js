@@ -45,6 +45,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const loadHabits = async () => {
         const res = await fetch('/api/habits');
         const habits = await res.json();
+        
+        // Ensure container exists before setting innerHTML
+        if (!container) return;
+        
         container.innerHTML = habits.map(habit => `
             <div class="habit-card">
                 <div class="habit-info">
@@ -129,20 +133,22 @@ document.addEventListener('DOMContentLoaded', () => {
         updateMiniProfile();
     });
 
-    habitForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const data = {
-            name: document.getElementById('habit-name').value,
-            goal: document.getElementById('habit-goal').value
-        };
-        await fetch('/api/habits', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
+    if (habitForm) {
+        habitForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                name: document.getElementById('habit-name').value,
+                goal: document.getElementById('habit-goal').value
+            };
+            await fetch('/api/habits', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            habitForm.reset();
+            loadHabits();
         });
-        habitForm.reset();
-        loadHabits();
-    });
+    }
 
     window.showHistory = async (id, name) => {
         const res = await fetch('/api/habits');
