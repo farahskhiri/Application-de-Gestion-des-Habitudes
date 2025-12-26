@@ -3,17 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HabitFlow - Transformez votre Vie</title>
+    <title>HabitFlow Pro - Elite Performance</title>
     <link rel="stylesheet" href="/static/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Ecran de Login simulé -->
+    <div id="login-screen" class="login-overlay active">
+        <div class="login-card card">
+            <div class="sidebar-logo">✨</div>
+            <h2>Bienvenue sur HabitFlow</h2>
+            <p>Connectez-vous pour accéder à votre profil pro</p>
+            <form id="simulated-login">
+                <input type="text" id="login-input" placeholder="Email ou Téléphone" required>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 20px;">Se connecter</button>
+            </form>
+        </div>
+    </div>
+
     <nav class="sidebar">
         <div class="profile-mini" onclick="showView('profile')" style="cursor: pointer;">
             <div class="profile-avatar">👤</div>
             <div class="profile-info-mini">
-                <h4 id="mini-name">Utilisateur</h4>
-                <p id="mini-status">En pleine forme !</p>
+                <h4 id="mini-name">Chargement...</h4>
+                <p id="mini-status">Chargement...</p>
             </div>
         </div>
         
@@ -21,10 +34,13 @@
             <span>🏠</span> Mes Routines
         </button>
         <button onclick="showView('exercises')" class="nav-btn" id="nav-exercises">
-            <span>💪</span> Sport Maison
+            <span>💪</span> Coaching Vidéo
         </button>
         <button onclick="showView('profile')" class="nav-btn" id="nav-profile">
-            <span>👤</span> Mon Profil
+            <span>👤</span> Profil Pro
+        </button>
+        <button onclick="logout()" class="nav-btn" style="margin-top: auto; color: var(--danger);">
+            <span>🚪</span> Déconnexion
         </button>
     </nav>
 
@@ -32,16 +48,15 @@
         <!-- Vue Habitudes -->
         <div id="view-habits" class="view active">
             <header>
-                <h1>Routines du Jour</h1>
+                <h1>Elite Dashboard</h1>
                 <p id="current-date" class="text-light"></p>
             </header>
 
             <section class="add-habit card">
-                <h2>➕ Créer une Habitude</h2>
+                <h2>➕ Ajouter une Routine</h2>
                 <form id="habit-form">
                     <input type="text" id="habit-name" placeholder="Nom (ex: Yoga 🧘)" required>
                     <input type="text" id="habit-goal" placeholder="Objectif (ex: 20 min)" required>
-                    <input type="text" id="habit-desc" placeholder="Votre motivation...">
                     <button type="submit" class="btn-add">Ajouter</button>
                 </form>
             </section>
@@ -52,8 +67,8 @@
         <!-- Vue Exercices -->
         <div id="view-exercises" class="view">
             <header>
-                <h1>Coaching Maison</h1>
-                <p class="text-light">Pas d'excuse, tout est réalisable ici avec démonstration.</p>
+                <h1>Zone d'Entraînement</h1>
+                <p class="text-light">Suivez les démonstrations vidéo pour un maximum de résultats.</p>
             </header>
             <div id="exercises-container" class="grid-container"></div>
         </div>
@@ -61,37 +76,45 @@
         <!-- Vue Profil -->
         <div id="view-profile" class="view">
             <header>
-                <h1>Votre Profil</h1>
-                <p class="text-light">Personnalisez votre expérience HabitFlow.</p>
+                <h1>Profil Professionnel</h1>
+                <p class="text-light">Optimisez vos paramètres et suivez votre ascension.</p>
             </header>
             
             <section class="card" style="margin-bottom: 30px;">
-                <h3>Informations Personnelles</h3>
-                <form id="profile-form" style="display: grid; grid-template-columns: 1fr; gap: 15px;">
+                <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 25px;">
+                    <div class="profile-avatar" style="width: 80px; height: 80px; font-size: 2.5rem;">👤</div>
                     <div>
-                        <label style="display: block; margin-bottom: 5px; color: var(--text-light);">Nom</label>
-                        <input type="text" id="user-name" style="width: 100%;">
+                        <h2 id="prof-display-name" style="margin:0">Nom Utilisateur</h2>
+                        <span class="badge-pro">Membre Elite Pro</span>
+                    </div>
+                </div>
+                <form id="profile-form" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <label class="label-pro">Nom Complet</label>
+                        <input type="text" id="user-name" class="input-pro">
                     </div>
                     <div>
-                        <label style="display: block; margin-bottom: 5px; color: var(--text-light);">Email</label>
-                        <input type="email" id="user-email" style="width: 100%;">
+                        <label class="label-pro">Email</label>
+                        <input type="email" id="user-email" class="input-pro">
                     </div>
                     <div>
-                        <label style="display: block; margin-bottom: 5px; color: var(--text-light);">Téléphone</label>
-                        <input type="tel" id="user-phone" style="width: 100%;">
+                        <label class="label-pro">Téléphone</label>
+                        <input type="tel" id="user-phone" class="input-pro">
                     </div>
-                    <button type="submit" class="btn-primary" style="width: fit-content;">Mettre à jour</button>
+                    <div style="display: flex; align-items: flex-end;">
+                        <button type="submit" class="btn-primary" style="height: 50px; width: 100%;">Sauvegarder les modifications</button>
+                    </div>
                 </form>
             </section>
 
             <div class="profile-stats card">
                 <div class="profile-stat">
                     <span class="stat-value" id="prof-total-habits">0</span>
-                    <span class="stat-label">Objectifs Actifs</span>
+                    <span class="stat-label">Routines Actives</span>
                 </div>
                 <div class="profile-stat">
                     <span class="stat-value" id="prof-total-success">0</span>
-                    <span class="stat-label">Victoires Totales</span>
+                    <span class="stat-label">Succès Totaux</span>
                 </div>
             </div>
         </div>
