@@ -9,7 +9,7 @@
 </head>
 <body>
     <nav class="sidebar">
-        <div class="profile-mini">
+        <div class="profile-mini" onclick="showView('profile')" style="cursor: pointer;">
             <div class="profile-avatar">👤</div>
             <div class="profile-info-mini">
                 <h4 id="mini-name">Utilisateur</h4>
@@ -53,7 +53,7 @@
         <div id="view-exercises" class="view">
             <header>
                 <h1>Coaching Maison</h1>
-                <p class="text-light">Pas d'excuse, tout est réalisable ici.</p>
+                <p class="text-light">Pas d'excuse, tout est réalisable ici avec démonstration.</p>
             </header>
             <div id="exercises-container" class="grid-container"></div>
         </div>
@@ -61,9 +61,29 @@
         <!-- Vue Profil -->
         <div id="view-profile" class="view">
             <header>
-                <h1>Votre Evolution</h1>
-                <p class="text-light">Le succès est la somme de petits efforts répétés.</p>
+                <h1>Votre Profil</h1>
+                <p class="text-light">Personnalisez votre expérience HabitFlow.</p>
             </header>
+            
+            <section class="card" style="margin-bottom: 30px;">
+                <h3>Informations Personnelles</h3>
+                <form id="profile-form" style="display: grid; grid-template-columns: 1fr; gap: 15px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 5px; color: var(--text-light);">Nom</label>
+                        <input type="text" id="user-name" style="width: 100%;">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 5px; color: var(--text-light);">Email</label>
+                        <input type="email" id="user-email" style="width: 100%;">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 5px; color: var(--text-light);">Téléphone</label>
+                        <input type="tel" id="user-phone" style="width: 100%;">
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: fit-content;">Mettre à jour</button>
+                </form>
+            </section>
+
             <div class="profile-stats card">
                 <div class="profile-stat">
                     <span class="stat-value" id="prof-total-habits">0</span>

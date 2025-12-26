@@ -15,10 +15,10 @@ DEFAULT_HABITS = [
 ]
 
 HOME_EXERCISES = [
-    {"name": "Pompes", "desc": "3 séries de 10", "icon": "💪"},
-    {"name": "Squats", "desc": "3 séries de 15", "icon": "🦵"},
-    {"name": "Planche", "desc": "3 x 30 secondes", "icon": "🧘"},
-    {"name": "Fentes", "desc": "2 séries de 12", "icon": "🏃"}
+    {"name": "Pompes", "desc": "3 séries de 10", "icon": "💪", "video": "https://www.youtube.com/embed/IODxDxX7oi4"},
+    {"name": "Squats", "desc": "3 séries de 15", "icon": "🦵", "video": "https://www.youtube.com/embed/aclHkVaku9U"},
+    {"name": "Planche", "desc": "3 x 30 secondes", "icon": "🧘", "video": "https://www.youtube.com/embed/ASVnJTKGPb8"},
+    {"name": "Fentes", "desc": "2 séries de 12", "icon": "🏃", "video": "https://www.youtube.com/embed/L8XN_m_rOEc"}
 ]
 
 def ensure_default_habits():
@@ -95,12 +95,22 @@ def complete_habit(habit_id):
 def get_exercises():
     return jsonify(HOME_EXERCISES)
 
-@app.route('/api/profile', methods=['GET'])
-def get_profile():
+@app.route('/api/profile', methods=['GET', 'POST'])
+def profile():
     data = storage.load_data()
+    if 'user' not in data:
+        data['user'] = {"name": "Utilisateur", "email": "", "phone": ""}
+    
+    if request.method == 'POST':
+        update = request.json
+        data['user'].update(update)
+        storage.save_data(data)
+        return jsonify(data['user'])
+        
     total_habits = len(data['habits'])
     total_completions = sum(len(c) for c in data['completions'].values())
     return jsonify({
+        "info": data['user'],
         "total_habits": total_habits,
         "total_completions": total_completions
     })
