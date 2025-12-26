@@ -3,33 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HabitFlow - Votre Compagnon Bien-être</title>
+    <title>HabitFlow - Transformez votre Vie</title>
     <link rel="stylesheet" href="/static/css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
     <nav class="sidebar">
-        <div class="sidebar-logo">✨</div>
-        <button onclick="showView('habits')" class="nav-btn active" id="nav-habits">🏠 Routines</button>
-        <button onclick="showView('exercises')" class="nav-btn" id="nav-exercises">💪 Sport Maison</button>
-        <button onclick="showView('profile')" class="nav-btn" id="nav-profile">👤 Profil</button>
+        <div class="profile-mini">
+            <div class="profile-avatar">👤</div>
+            <div class="profile-info-mini">
+                <h4 id="mini-name">Utilisateur</h4>
+                <p id="mini-status">En pleine forme !</p>
+            </div>
+        </div>
+        
+        <button onclick="showView('habits')" class="nav-btn active" id="nav-habits">
+            <span>🏠</span> Mes Routines
+        </button>
+        <button onclick="showView('exercises')" class="nav-btn" id="nav-exercises">
+            <span>💪</span> Sport Maison
+        </button>
+        <button onclick="showView('profile')" class="nav-btn" id="nav-profile">
+            <span>👤</span> Mon Profil
+        </button>
     </nav>
 
     <main class="content">
         <!-- Vue Habitudes -->
         <div id="view-habits" class="view active">
             <header>
-                <h1>Mes Habitudes</h1>
-                <p id="current-date"></p>
+                <h1>Routines du Jour</h1>
+                <p id="current-date" class="text-light"></p>
             </header>
 
             <section class="add-habit card">
-                <h2>➕ Nouvelle Routine</h2>
+                <h2>➕ Créer une Habitude</h2>
                 <form id="habit-form">
-                    <input type="text" id="habit-name" placeholder="Ex: Yoga 🧘" required>
+                    <input type="text" id="habit-name" placeholder="Nom (ex: Yoga 🧘)" required>
                     <input type="text" id="habit-goal" placeholder="Objectif (ex: 20 min)" required>
-                    <input type="text" id="habit-desc" placeholder="Motivation...">
-                    <button type="submit" class="btn-primary">Ajouter</button>
+                    <input type="text" id="habit-desc" placeholder="Votre motivation...">
+                    <button type="submit" class="btn-add">Ajouter</button>
                 </form>
             </section>
 
@@ -39,8 +52,8 @@
         <!-- Vue Exercices -->
         <div id="view-exercises" class="view">
             <header>
-                <h1>Sport à la maison</h1>
-                <p>Pas de matériel ? Pas de problème !</p>
+                <h1>Coaching Maison</h1>
+                <p class="text-light">Pas d'excuse, tout est réalisable ici.</p>
             </header>
             <div id="exercises-container" class="grid-container"></div>
         </div>
@@ -48,17 +61,17 @@
         <!-- Vue Profil -->
         <div id="view-profile" class="view">
             <header>
-                <h1>Mon Profil</h1>
-                <p>Votre progression globale</p>
+                <h1>Votre Evolution</h1>
+                <p class="text-light">Le succès est la somme de petits efforts répétés.</p>
             </header>
             <div class="profile-stats card">
                 <div class="profile-stat">
                     <span class="stat-value" id="prof-total-habits">0</span>
-                    <span class="stat-label">Habitudes actives</span>
+                    <span class="stat-label">Objectifs Actifs</span>
                 </div>
                 <div class="profile-stat">
                     <span class="stat-value" id="prof-total-success">0</span>
-                    <span class="stat-label">Réussites totales</span>
+                    <span class="stat-label">Victoires Totales</span>
                 </div>
             </div>
         </div>
@@ -68,7 +81,7 @@
     <div id="history-modal" class="modal">
         <div class="modal-content card">
             <span class="close-modal">&times;</span>
-            <h2 id="modal-habit-name">Historique</h2>
+            <h2 id="modal-habit-name" style="margin-top:0">Historique</h2>
             <div id="calendar-grid" class="calendar-grid"></div>
         </div>
     </div>

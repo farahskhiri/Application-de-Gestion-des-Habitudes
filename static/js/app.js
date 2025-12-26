@@ -28,10 +28,10 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="habit-card">
                 <div class="habit-info">
                     <h3>${habit.name}</h3>
-                    <p>${habit.description || 'Routine quotidienne'} • <b>${habit.goal}</b></p>
+                    <p>${habit.description || 'Routine active'} • <b>${habit.goal}</b></p>
                     <div class="stats">
-                        <div class="stat-item streak">🔥 ${habit.streak}j</div>
-                        <div class="stat-item">📈 ${habit.weekly_rate.toFixed(0)}%</div>
+                        <div class="stat-item streak">🔥 ${habit.streak} jours</div>
+                        <div class="stat-item">🚀 ${habit.weekly_rate.toFixed(0)}% semaine</div>
                     </div>
                 </div>
                 <div class="actions">
@@ -42,11 +42,22 @@ document.addEventListener('DOMContentLoaded', () => {
                         class="complete-btn ${habit.completed_today ? 'done' : ''}"
                         ${habit.completed_today ? 'disabled' : ''}
                     >
-                        ${habit.completed_today ? '✓' : 'Valider'}
+                        ${habit.completed_today ? 'Complété' : 'Valider'}
                     </button>
                 </div>
             </div>
         `).join('');
+        
+        // Update mini profile if we are in habits view
+        updateMiniStats(habits);
+    };
+
+    const updateMiniStats = (habits) => {
+        const totalCompletions = habits.reduce((acc, h) => acc + h.history.length, 0);
+        const statusEl = document.getElementById('mini-status');
+        if (totalCompletions > 50) statusEl.textContent = "Maître de la discipline !";
+        else if (totalCompletions > 20) statusEl.textContent = "Sur la bonne voie !";
+        else statusEl.textContent = "C'est un bon début !";
     };
 
     const loadExercises = async () => {
@@ -57,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="exercise-card">
                 <div class="exercise-icon">${ex.icon}</div>
                 <h3>${ex.name}</h3>
-                <p>${ex.desc}</p>
+                <p style="color: rgba(255,255,255,0.8)">${ex.desc}</p>
             </div>
         `).join('');
     };
@@ -86,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.deleteHabit = async (id) => {
-        if (confirm('Supprimer cette habitude ?')) {
+        if (confirm('Supprimer définitivement cette habitude ?')) {
             await fetch(`/api/habits/${id}`, { method: 'DELETE' });
             loadHabits();
         }
@@ -94,7 +105,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.completeHabit = async (id) => {
         const res = await fetch(`/api/habits/${id}/complete`, { method: 'POST' });
-        if (res.ok) loadHabits();
+        if (res.ok) {
+            confettiEffect();
+            loadHabits();
+        }
+    };
+
+    const confettiEffect = () => {
+        // Simple visual feedback could be added here if needed
+        console.log("Victoire !");
     };
 
     window.showHistory = async (id, name) => {
