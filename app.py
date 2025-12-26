@@ -1,13 +1,27 @@
 from flask import Flask, render_template, request, jsonify
 from src.storage import HabitStorage
 from src.stats import HabitStats
-from datetime import datetime
+from datetime import datetime, timedelta
 
 app = Flask(__name__)
 storage = HabitStorage()
 
+DEFAULT_HABITS = [
+    {"id": "def-1", "name": "🧘 Méditation", "description": "Calmer l'esprit", "goal": "10 min", "created_at": "2025-01-01"},
+    {"id": "def-2", "name": "💧 Hydratation", "description": "Boire de l'eau", "goal": "2 Litres", "created_at": "2025-01-01"},
+    {"id": "def-3", "name": "📚 Lecture", "description": "Lire quelques pages", "goal": "15 pages", "created_at": "2025-01-01"},
+    {"id": "def-4", "name": "🏃 Sport", "description": "Activité physique", "goal": "30 min", "created_at": "2025-01-01"}
+]
+
+def ensure_default_habits():
+    data = storage.load_data()
+    if not data['habits']:
+        data['habits'] = DEFAULT_HABITS
+        storage.save_data(data)
+
 @app.route('/')
 def index():
+    ensure_default_habits()
     return render_template('index.html')
 
 @app.route('/api/habits', methods=['GET'])
@@ -23,6 +37,7 @@ def get_habits():
         
         today = datetime.now().strftime('%Y-%m-%d')
         habit['completed_today'] = habit['id'] in completions and today in completions[habit['id']]
+        habit['history'] = completions.get(habit['id'], [])
         
     return jsonify(habits)
 
@@ -31,7 +46,8 @@ def add_habit():
     new_habit_data = request.json
     data = storage.load_data()
     
-    habit_id = str(len(data['habits']) + 1)
+    import uuid
+    habit_id = str(uuid.uuid4())[:8]
     new_habit = {
         "id": habit_id,
         "name": new_habit_data['name'],

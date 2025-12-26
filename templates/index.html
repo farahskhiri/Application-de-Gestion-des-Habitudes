@@ -5,30 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Habit Tracker - Build Better Habits</title>
     <link rel="stylesheet" href="/static/css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🎯 Habit Tracker</h1>
-            <p>Développez de meilleures routines chaque jour</p>
+            <div class="logo">✨</div>
+            <h1>HabitFlow</h1>
+            <p>Transformez votre vie, une habitude à la fois.</p>
         </header>
 
-        <section class="add-habit">
-            <h2>Nouvelle Habitude</h2>
+        <section class="add-habit card">
+            <h2>➕ Nouvelle Routine</h2>
             <form id="habit-form">
-                <input type="text" id="habit-name" placeholder="Nom (ex: Sport)" required>
-                <input type="text" id="habit-goal" placeholder="Objectif (ex: 30 min)" required>
-                <input type="text" id="habit-desc" placeholder="Description">
-                <button type="submit">Ajouter</button>
+                <input type="text" id="habit-name" placeholder="Ex: Méditation 🧘" required>
+                <input type="text" id="habit-goal" placeholder="Objectif (ex: 10 min)" required>
+                <input type="text" id="habit-desc" placeholder="Pourquoi ? (Optionnel)">
+                <button type="submit" class="btn-primary">Ajouter</button>
             </form>
         </section>
 
         <section class="habits-list">
-            <h2>Mes Habitudes</h2>
+            <div class="section-header">
+                <h2>🚀 Mes Habitudes</h2>
+                <div class="date-today" id="current-date"></div>
+            </div>
             <div id="habits-container"></div>
         </section>
     </div>
+
+    <!-- Modal Historique -->
+    <div id="history-modal" class="modal">
+        <div class="modal-content card">
+            <span class="close-modal">&times;</span>
+            <h2 id="modal-habit-name">Historique</h2>
+            <div id="calendar-grid" class="calendar-grid"></div>
+        </div>
+    </div>
+
     <script src="/static/js/app.js"></script>
 </body>
 </html>

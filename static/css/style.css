@@ -1,21 +1,27 @@
 :root {
-    --primary: #4f46e5;
+    --primary: #6366f1;
+    --primary-light: #e0e7ff;
     --success: #10b981;
-    --bg: #f9fafb;
+    --bg: #f3f4f6;
     --card: #ffffff;
-    --text: #111827;
+    --text: #1f2937;
+    --text-light: #6b7280;
+    --accent: #f59e0b;
 }
 
+* { box-sizing: border-box; }
+
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
     background-color: var(--bg);
     color: var(--text);
     margin: 0;
     padding: 20px;
+    line-height: 1.6;
 }
 
 .container {
-    max-width: 800px;
+    max-width: 900px;
     margin: 0 auto;
 }
 
@@ -24,63 +30,179 @@ header {
     margin-bottom: 40px;
 }
 
-.add-habit {
-    background: var(--card);
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    margin-bottom: 30px;
+.logo {
+    font-size: 3rem;
+    margin-bottom: 10px;
 }
 
+h1 { margin: 0; font-weight: 700; font-size: 2.5rem; color: var(--primary); }
+
+.card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.add-habit { margin-bottom: 30px; }
+
 form {
-    display: grid;
-    gap: 10px;
-    grid-template-columns: 1fr 1fr 1fr auto;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
 input {
-    padding: 10px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 18px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-family: inherit;
+    transition: border-color 0.2s;
 }
 
-button {
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.btn-primary {
     background: var(--primary);
     color: white;
     border: none;
-    padding: 10px 20px;
-    border-radius: 6px;
+    padding: 12px 25px;
+    border-radius: 12px;
     cursor: pointer;
     font-weight: 600;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.btn-primary:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
 }
 
 .habit-card {
     background: var(--card);
-    padding: 20px;
-    border-radius: 12px;
-    margin-bottom: 15px;
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+    border: 1px solid rgba(0,0,0,0.05);
 }
 
-.habit-info h3 { margin: 0; }
-.habit-info p { margin: 5px 0; color: #6b7280; font-size: 0.9rem; }
+.habit-card:hover { transform: scale(1.01); }
+
+.habit-info h3 { margin: 0; font-size: 1.3rem; }
+.habit-info p { margin: 5px 0; color: var(--text-light); }
 
 .stats {
     display: flex;
-    gap: 15px;
-    font-size: 0.85rem;
+    gap: 20px;
+    margin-top: 10px;
 }
 
-.streak { color: #f59e0b; font-weight: bold; }
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.streak { color: var(--accent); }
+
+.actions { display: flex; gap: 10px; }
 
 .complete-btn {
     background: var(--success);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
 }
 
 .complete-btn.done {
-    background: #d1d5db;
+    background: #e5e7eb;
+    color: #9ca3af;
     cursor: default;
+}
+
+.history-btn {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    position: relative;
+    margin: 10% auto;
+    width: 90%;
+    max-width: 500px;
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    background: #f3f4f6;
+    color: #9ca3af;
+}
+
+.calendar-day.completed {
+    background: var(--success);
+    color: white;
+    font-weight: bold;
+}
+
+.calendar-day.today {
+    border: 2px solid var(--primary);
 }
