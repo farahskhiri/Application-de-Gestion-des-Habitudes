@@ -74,6 +74,11 @@ def get_nutrition_tips():
 
 @app.route('/api/help', methods=['GET'])
 def get_help():
+    HELP_TIPS = [
+        {"category": "Sommeil 😴", "title": "Repos Réparateur", "text": "Dormir 7-8h est crucial pour la récupération musculaire et mentale."},
+        {"category": "Consistance 📈", "title": "Discipline Quotidienne", "text": "Mieux vaut 10 min par jour que 2h une fois par semaine."},
+        {"category": "Santé 🏥", "title": "Prise de Médicaments", "text": "Prenez vos médicaments à heures fixes pour maximiser l'efficacité."}
+    ]
     return jsonify(HELP_TIPS)
 
 @app.route('/api/meds', methods=['GET', 'POST', 'DELETE'])
