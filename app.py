@@ -14,6 +14,29 @@ DEFAULT_HABITS = [
     {"id": "def-5", "name": "🚶 Marche (1km)", "goal": "1 km", "created_at": "2025-01-01"}
 ]
 
+@app.route('/api/stats', methods=['GET'])
+def get_global_stats():
+    data = storage.load_data()
+    completions = data['completions']
+    
+    total_completions = sum(len(c) for c in completions.values())
+    
+    # Streaks and rates for global calculation
+    all_streaks = []
+    all_rates = []
+    for habit in data['habits']:
+        all_streaks.append(HabitStats.calculate_streak(habit['id'], completions))
+        all_rates.append(HabitStats.calculate_success_rate(habit['id'], completions, 30))
+    
+    avg_streak = sum(all_streaks) / len(all_streaks) if all_streaks else 0
+    avg_rate = sum(all_rates) / len(all_rates) if all_rates else 0
+    
+    return jsonify({
+        "total_checkins": total_completions,
+        "avg_streak": round(avg_streak, 1),
+        "avg_rate": round(avg_rate, 1)
+    })
+
 HOME_EXERCISES = [
     {"name": "Pompes", "desc": "3 séries de 10", "icon": "💪", "video": "https://www.youtube.com/embed/IODxDxX7oi4"},
     {"name": "Squats", "desc": "3 séries de 15", "icon": "🦵", "video": "https://www.youtube.com/embed/aclHkVaku9U"},

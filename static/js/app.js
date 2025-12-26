@@ -31,6 +31,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (viewName === 'exercises') loadExercises();
         if (viewName === 'profile') loadProfile();
         if (viewName === 'habits') loadHabits();
+        if (viewName === 'stats') loadGlobalStats();
+    };
+
+    const loadGlobalStats = async () => {
+        const res = await fetch('/api/stats');
+        const stats = await res.json();
+        document.getElementById('stat-total-checkins').textContent = stats.total_checkins;
+        document.getElementById('stat-avg-streak').textContent = stats.avg_streak;
+        document.getElementById('stat-avg-rate').textContent = stats.avg_rate + '%';
     };
 
     const loadHabits = async () => {

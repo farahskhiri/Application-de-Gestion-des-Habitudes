@@ -34,6 +34,9 @@
         <button onclick="showView('habits')" class="nav-btn active" id="nav-habits">
             <i class="fas fa-home"></i> Mes Routines
         </button>
+        <button onclick="showView('stats')" class="nav-btn" id="nav-stats">
+            <i class="fas fa-chart-pie"></i> Statistiques
+        </button>
         <button onclick="showView('exercises')" class="nav-btn" id="nav-exercises">
             <i class="fas fa-dumbbell"></i> Coaching Vidéo
         </button>
@@ -63,6 +66,28 @@
             </section>
 
             <div id="habits-container"></div>
+        </div>
+
+        <!-- Vue Statistiques -->
+        <div id="view-stats" class="view">
+            <header>
+                <h1>Statistiques Globales</h1>
+                <p class="text-light">Analysez votre progression sur le long terme.</p>
+            </header>
+            <div class="grid-container">
+                <div class="card profile-stat">
+                    <span class="stat-value" id="stat-total-checkins">0</span>
+                    <span class="stat-label">Check-ins Totaux</span>
+                </div>
+                <div class="card profile-stat">
+                    <span class="stat-value" id="stat-avg-streak">0</span>
+                    <span class="stat-label">Série Moyenne</span>
+                </div>
+                <div class="card profile-stat">
+                    <span class="stat-value" id="stat-avg-rate">0%</span>
+                    <span class="stat-label">Taux de Réussite Mensuel</span>
+                </div>
+            </div>
         </div>
 
         <!-- Vue Exercices -->
