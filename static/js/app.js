@@ -45,8 +45,11 @@ document.addEventListener('DOMContentLoaded', () => {
         
         container.innerHTML = tips.map(tip => `
             <div class="card" style="background:rgba(99,102,241,0.05); border-color:var(--primary)">
-                <h3 style="margin:0; color:var(--primary)"><i class="fas fa-lightbulb"></i> ${tip.title}</h3>
-                <p class="text-light" style="margin-top:10px">${tip.text}</p>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <h3 style="margin:0; color:var(--primary)"><i class="fas fa-lightbulb"></i> ${tip.title}</h3>
+                    <span class="badge-pro" style="font-size:0.7rem;">${tip.category}</span>
+                </div>
+                <p class="text-light" style="margin:0; font-size:0.9rem;">${tip.text}</p>
             </div>
         `).join('');
     };

@@ -55,10 +55,16 @@ RECIPES = [
 ]
 
 HELP_TIPS = [
-    {"title": "Hydratation", "text": "Boire 2L d'eau par jour améliore la concentration et l'énergie."},
-    {"title": "Sommeil", "text": "Dormir 7-8h est crucial pour la récupération musculaire et mentale."},
-    {"title": "Consistance", "text": "Mieux vaut 10 min par jour que 2h une fois par semaine."},
-    {"title": "Médicaments", "text": "Prenez vos médicaments à heures fixes pour maximiser l'efficacité."}
+    {"category": "Nutrition 🍽️", "title": "Assiette équilibrée", "text": "Répartition idéale : 1/2 légumes, 1/4 protéines, 1/4 glucides et une touche de bonnes graisses."},
+    {"category": "Hydratation 💧", "title": "Conseils hydratation", "text": "Buvez 2L d'eau par jour. Rappel : un grand verre au réveil et un avant chaque repas."},
+    {"category": "Timing ⏰", "title": "Timing des repas", "text": "Mangez des glucides lents 2-3h avant le sport. Privilégiez les protéines 30-60 min après."},
+    {"category": "Snacks 🍎", "title": "Snacks sains", "text": "Évitez les produits industriels. Optez pour des amandes, un fruit ou un yaourt grec."},
+    {"category": "Alertes ⚠️", "title": "Erreurs courantes", "text": "Sauter les repas ralentit le métabolisme. Évitez le sucre ajouté et le grignotage tardif."},
+    {"category": "Objectifs 🔥", "title": "Nutrition ciblée", "text": "Perte : déficit léger. Maintien : équilibre. Muscle : surplus protéiné léger."},
+    {"category": "Sport 🏋️", "title": "Avant / Après sport", "text": "Avant : Énergie (banane). Après : Récupération (œuf, fromage blanc, poulet)."},
+    {"category": "Portions 🧂", "title": "Contrôle des portions", "text": "Utilisez votre main : paume pour protéines, poing pour légumes, pouce pour graisses."},
+    {"category": "Calories 📊", "title": "Calories simplifiées", "text": "Ne comptez pas tout. Écoutez votre faim et privilégiez la qualité nutritionnelle."},
+    {"category": "Conseils 🌱", "title": "Conseils personnalisés", "text": "Adaptez vos apports à votre niveau d'activité. Plus vous bougez, plus vous mangez."}
 ]
 
 @app.route('/api/help', methods=['GET'])
