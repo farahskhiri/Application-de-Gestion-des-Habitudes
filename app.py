@@ -47,21 +47,51 @@ HOME_EXERCISES = [
 RECIPES = [
     {"name": "Salade Quinoa", "time": "15 min", "goal": "Santé", "desc": "Frais et nutritif"},
     {"name": "Smoothie Vert", "time": "5 min", "goal": "Energie", "desc": "Boost vitaminé"},
-    {"name": "Poulet Grillé", "time": "20 min", "goal": "Muscle", "desc": "Riche en protéines"}
+    {"name": "Poulet Grillé", "time": "20 min", "goal": "Muscle", "desc": "Riche en protéines"},
+    {"name": "Avocado Toast", "time": "10 min", "goal": "Santé", "desc": "Simple et délicieux"},
+    {"name": "Omelette Légère", "time": "12 min", "goal": "Energie", "desc": "Riche en fer et vitamines"}
 ]
 
-MEDS = [
-    {"name": "Vitamines", "dosage": "1 gélule", "time": "08:00"},
-    {"name": "Magnésium", "dosage": "1 sachet", "time": "20:00"}
-]
+@app.route('/api/meds', methods=['GET', 'POST', 'DELETE'])
+def manage_meds():
+    data = storage.load_data()
+    if 'meds' not in data:
+        data['meds'] = [
+            {"id": "med-1", "name": "Vitamines", "dosage": "1 gélule", "time": "08:00", "active": True},
+            {"id": "med-2", "name": "Magnésium", "dosage": "1 sachet", "time": "20:00", "active": True}
+        ]
+        storage.save_data(data)
 
-@app.route('/api/recipes', methods=['GET'])
-def get_recipes():
-    return jsonify(RECIPES)
+    if request.method == 'GET':
+        return jsonify(data['meds'])
+    
+    if request.method == 'POST':
+        new_med = request.json
+        import uuid
+        new_med['id'] = str(uuid.uuid4())[:8]
+        if 'active' not in new_med: new_med['active'] = True
+        data['meds'].append(new_med)
+        storage.save_data(data)
+        return jsonify(new_med), 201
 
-@app.route('/api/meds', methods=['GET'])
-def get_meds():
-    return jsonify(MEDS)
+    return jsonify({"status": "error"}), 400
+
+@app.route('/api/meds/<med_id>/toggle', methods=['POST'])
+def toggle_med(med_id):
+    data = storage.load_data()
+    for med in data.get('meds', []):
+        if med['id'] == med_id:
+            med['active'] = not med.get('active', True)
+            storage.save_data(data)
+            return jsonify(med)
+    return jsonify({"status": "error"}), 404
+
+@app.route('/api/meds/<med_id>', methods=['DELETE'])
+def delete_med(med_id):
+    data = storage.load_data()
+    data['meds'] = [m for m in data.get('meds', []) if m['id'] != med_id]
+    storage.save_data(data)
+    return jsonify({"status": "success"})
 
 def ensure_default_habits():
     data = storage.load_data()

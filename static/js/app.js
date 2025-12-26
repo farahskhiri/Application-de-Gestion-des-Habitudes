@@ -73,13 +73,55 @@ document.addEventListener('DOMContentLoaded', () => {
     const loadMeds = async () => {
         const res = await fetch('/api/meds');
         const meds = await res.json();
-        document.getElementById('meds-container').innerHTML = meds.map(m => `
-            <div class="card" style="background:rgba(244,63,94,0.1); border-color:var(--danger)">
-                <h3 style="margin:0">💊 ${m.name}</h3>
-                <p style="margin:5px 0">Posologie: ${m.dosage}</p>
-                <p style="color:var(--accent)"><i class="fas fa-clock"></i> Rappel: ${m.time}</p>
+        const container = document.getElementById('meds-container');
+        if (!container) return;
+        
+        container.innerHTML = meds.map(m => `
+            <div class="card" style="background:rgba(244,63,94,0.1); border-color:var(--danger); display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3 style="margin:0; text-decoration: ${m.active ? 'none' : 'line-through'}; opacity: ${m.active ? 1 : 0.5}">💊 ${m.name}</h3>
+                    <p style="margin:5px 0">Posologie: ${m.dosage}</p>
+                    <p style="color:var(--accent)"><i class="fas fa-clock"></i> Rappel: ${m.time}</p>
+                </div>
+                <div class="actions">
+                    <button onclick="toggleMed('${m.id}')" class="btn-icon" title="${m.active ? 'Désactiver' : 'Activer'}">
+                        <i class="fas ${m.active ? 'fa-bell' : 'fa-bell-slash'}"></i>
+                    </button>
+                    <button onclick="deleteMed('${m.id}')" class="btn-icon" style="color: var(--danger)"><i class="fas fa-trash"></i></button>
+                </div>
             </div>
         `).join('');
+    };
+
+    const medForm = document.getElementById('med-form');
+    if (medForm) {
+        medForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                name: document.getElementById('med-name').value,
+                dosage: document.getElementById('med-dosage').value,
+                time: document.getElementById('med-time').value
+            };
+            await fetch('/api/meds', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            medForm.reset();
+            loadMeds();
+        });
+    }
+
+    window.toggleMed = async (id) => {
+        await fetch(`/api/meds/${id}/toggle`, { method: 'POST' });
+        loadMeds();
+    };
+
+    window.deleteMed = async (id) => {
+        if (confirm('Supprimer ce médicament ?')) {
+            await fetch(`/api/meds/${id}`, { method: 'DELETE' });
+            loadMeds();
+        }
     };
 
     const loadGlobalStats = async () => {

@@ -121,8 +121,19 @@
         <div id="view-meds" class="view">
             <header>
                 <h1>Gestion Santé</h1>
-                <p class="text-light">Suivi des médicaments et rappels.</p>
+                <p class="text-light">Suivi des médicaments et rappels intelligents.</p>
             </header>
+            
+            <section class="card" style="margin-bottom: 30px; background: rgba(244,63,94,0.1); border-color: var(--danger);">
+                <h3>➕ Ajouter un Médicament</h3>
+                <form id="med-form" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <input type="text" id="med-name" placeholder="Nom (ex: Vitamine C)" required style="flex: 2;">
+                    <input type="text" id="med-dosage" placeholder="Posologie (ex: 1 comprimé)" required>
+                    <input type="time" id="med-time" required>
+                    <button type="submit" class="btn-primary" style="background: var(--danger);">Ajouter</button>
+                </form>
+            </section>
+
             <div id="meds-container" class="grid-container"></div>
         </div>
 
