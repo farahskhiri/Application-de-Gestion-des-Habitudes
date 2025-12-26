@@ -3,12 +3,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const container = document.getElementById('habits-container');
     const modal = document.getElementById('history-modal');
     const closeModal = document.querySelector('.close-modal');
-    const calendarGrid = document.getElementById('calendar-grid');
-    const modalTitle = document.getElementById('modal-habit-name');
     
     document.getElementById('current-date').textContent = new Date().toLocaleDateString('fr-FR', { 
         weekday: 'long', day: 'numeric', month: 'long' 
     });
+
+    window.showView = (viewName) => {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        
+        document.getElementById(`view-${viewName}`).classList.add('active');
+        document.getElementById(`nav-${viewName}`).classList.add('active');
+
+        if (viewName === 'exercises') loadExercises();
+        if (viewName === 'profile') loadProfile();
+        if (viewName === 'habits') loadHabits();
+    };
 
     const loadHabits = async () => {
         const res = await fetch('/api/habits');
@@ -18,24 +28,45 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="habit-card">
                 <div class="habit-info">
                     <h3>${habit.name}</h3>
-                    <p>${habit.description || 'Pas de description'} • <b>${habit.goal}</b></p>
+                    <p>${habit.description || 'Routine quotidienne'} • <b>${habit.goal}</b></p>
                     <div class="stats">
-                        <div class="stat-item streak">🔥 ${habit.streak} jours</div>
+                        <div class="stat-item streak">🔥 ${habit.streak}j</div>
                         <div class="stat-item">📈 ${habit.weekly_rate.toFixed(0)}%</div>
                     </div>
                 </div>
                 <div class="actions">
-                    <button onclick="showHistory('${habit.id}', '${habit.name.replace(/'/g, "\\'")}')" class="history-btn" title="Voir l'historique">📅</button>
+                    <button onclick="showHistory('${habit.id}', '${habit.name.replace(/'/g, "\\'")}')" class="btn-icon" title="Historique">📅</button>
+                    <button onclick="deleteHabit('${habit.id}')" class="btn-icon btn-delete" title="Supprimer">🗑️</button>
                     <button 
                         onclick="completeHabit('${habit.id}')" 
                         class="complete-btn ${habit.completed_today ? 'done' : ''}"
                         ${habit.completed_today ? 'disabled' : ''}
                     >
-                        ${habit.completed_today ? 'Gagné !' : 'Valider'}
+                        ${habit.completed_today ? '✓' : 'Valider'}
                     </button>
                 </div>
             </div>
         `).join('');
+    };
+
+    const loadExercises = async () => {
+        const res = await fetch('/api/exercises');
+        const exercises = await res.json();
+        const exContainer = document.getElementById('exercises-container');
+        exContainer.innerHTML = exercises.map(ex => `
+            <div class="exercise-card">
+                <div class="exercise-icon">${ex.icon}</div>
+                <h3>${ex.name}</h3>
+                <p>${ex.desc}</p>
+            </div>
+        `).join('');
+    };
+
+    const loadProfile = async () => {
+        const res = await fetch('/api/profile');
+        const profile = await res.json();
+        document.getElementById('prof-total-habits').textContent = profile.total_habits;
+        document.getElementById('prof-total-success').textContent = profile.total_completions;
     };
 
     habitForm.addEventListener('submit', async (e) => {
@@ -45,16 +76,21 @@ document.addEventListener('DOMContentLoaded', () => {
             goal: document.getElementById('habit-goal').value,
             description: document.getElementById('habit-desc').value
         };
-
         await fetch('/api/habits', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
         });
-
         habitForm.reset();
         loadHabits();
     });
+
+    window.deleteHabit = async (id) => {
+        if (confirm('Supprimer cette habitude ?')) {
+            await fetch(`/api/habits/${id}`, { method: 'DELETE' });
+            loadHabits();
+        }
+    };
 
     window.completeHabit = async (id) => {
         const res = await fetch(`/api/habits/${id}/complete`, { method: 'POST' });
@@ -66,27 +102,22 @@ document.addEventListener('DOMContentLoaded', () => {
         const habits = await res.json();
         const habit = habits.find(h => h.id === id);
         
-        modalTitle.textContent = `Historique : ${name}`;
-        calendarGrid.innerHTML = '';
+        document.getElementById('modal-habit-name').textContent = name;
+        const grid = document.getElementById('calendar-grid');
+        grid.innerHTML = '';
         
         const today = new Date();
-        const historyDates = habit.history;
-
-        // Générer les 28 derniers jours
         for (let i = 27; i >= 0; i--) {
             const date = new Date();
             date.setDate(today.getDate() - i);
             const dateStr = date.toISOString().split('T')[0];
-            const isCompleted = historyDates.includes(dateStr);
-            const isToday = i === 0;
+            const isCompleted = habit.history.includes(dateStr);
             
             const dayEl = document.createElement('div');
-            dayEl.className = `calendar-day ${isCompleted ? 'completed' : ''} ${isToday ? 'today' : ''}`;
+            dayEl.className = `calendar-day ${isCompleted ? 'completed' : ''} ${i === 0 ? 'today' : ''}`;
             dayEl.textContent = date.getDate();
-            dayEl.title = dateStr;
-            calendarGrid.appendChild(dayEl);
+            grid.appendChild(dayEl);
         }
-        
         modal.style.display = 'block';
     };
 

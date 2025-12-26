@@ -3,36 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Habit Tracker - Build Better Habits</title>
+    <title>HabitFlow - Votre Compagnon Bien-être</title>
     <link rel="stylesheet" href="/static/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="logo">✨</div>
-            <h1>HabitFlow</h1>
-            <p>Transformez votre vie, une habitude à la fois.</p>
-        </header>
+    <nav class="sidebar">
+        <div class="sidebar-logo">✨</div>
+        <button onclick="showView('habits')" class="nav-btn active" id="nav-habits">🏠 Routines</button>
+        <button onclick="showView('exercises')" class="nav-btn" id="nav-exercises">💪 Sport Maison</button>
+        <button onclick="showView('profile')" class="nav-btn" id="nav-profile">👤 Profil</button>
+    </nav>
 
-        <section class="add-habit card">
-            <h2>➕ Nouvelle Routine</h2>
-            <form id="habit-form">
-                <input type="text" id="habit-name" placeholder="Ex: Méditation 🧘" required>
-                <input type="text" id="habit-goal" placeholder="Objectif (ex: 10 min)" required>
-                <input type="text" id="habit-desc" placeholder="Pourquoi ? (Optionnel)">
-                <button type="submit" class="btn-primary">Ajouter</button>
-            </form>
-        </section>
+    <main class="content">
+        <!-- Vue Habitudes -->
+        <div id="view-habits" class="view active">
+            <header>
+                <h1>Mes Habitudes</h1>
+                <p id="current-date"></p>
+            </header>
 
-        <section class="habits-list">
-            <div class="section-header">
-                <h2>🚀 Mes Habitudes</h2>
-                <div class="date-today" id="current-date"></div>
-            </div>
+            <section class="add-habit card">
+                <h2>➕ Nouvelle Routine</h2>
+                <form id="habit-form">
+                    <input type="text" id="habit-name" placeholder="Ex: Yoga 🧘" required>
+                    <input type="text" id="habit-goal" placeholder="Objectif (ex: 20 min)" required>
+                    <input type="text" id="habit-desc" placeholder="Motivation...">
+                    <button type="submit" class="btn-primary">Ajouter</button>
+                </form>
+            </section>
+
             <div id="habits-container"></div>
-        </section>
-    </div>
+        </div>
+
+        <!-- Vue Exercices -->
+        <div id="view-exercises" class="view">
+            <header>
+                <h1>Sport à la maison</h1>
+                <p>Pas de matériel ? Pas de problème !</p>
+            </header>
+            <div id="exercises-container" class="grid-container"></div>
+        </div>
+
+        <!-- Vue Profil -->
+        <div id="view-profile" class="view">
+            <header>
+                <h1>Mon Profil</h1>
+                <p>Votre progression globale</p>
+            </header>
+            <div class="profile-stats card">
+                <div class="profile-stat">
+                    <span class="stat-value" id="prof-total-habits">0</span>
+                    <span class="stat-label">Habitudes actives</span>
+                </div>
+                <div class="profile-stat">
+                    <span class="stat-value" id="prof-total-success">0</span>
+                    <span class="stat-label">Réussites totales</span>
+                </div>
+            </div>
+        </div>
+    </main>
 
     <!-- Modal Historique -->
     <div id="history-modal" class="modal">

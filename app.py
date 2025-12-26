@@ -10,7 +10,15 @@ DEFAULT_HABITS = [
     {"id": "def-1", "name": "🧘 Méditation", "description": "Calmer l'esprit", "goal": "10 min", "created_at": "2025-01-01"},
     {"id": "def-2", "name": "💧 Hydratation", "description": "Boire de l'eau", "goal": "2 Litres", "created_at": "2025-01-01"},
     {"id": "def-3", "name": "📚 Lecture", "description": "Lire quelques pages", "goal": "15 pages", "created_at": "2025-01-01"},
-    {"id": "def-4", "name": "🏃 Sport", "description": "Activité physique", "goal": "30 min", "created_at": "2025-01-01"}
+    {"id": "def-4", "name": "🏃 Sport", "description": "Activité physique", "goal": "30 min", "created_at": "2025-01-01"},
+    {"id": "def-5", "name": "🚶 Marche", "description": "Prendre l'air", "goal": "5000 pas", "created_at": "2025-01-01"}
+]
+
+HOME_EXERCISES = [
+    {"name": "Pompes", "desc": "3 séries de 10", "icon": "💪"},
+    {"name": "Squats", "desc": "3 séries de 15", "icon": "🦵"},
+    {"name": "Planche", "desc": "3 x 30 secondes", "icon": "🧘"},
+    {"name": "Fentes", "desc": "2 séries de 12", "icon": "🏃"}
 ]
 
 def ensure_default_habits():
@@ -59,6 +67,15 @@ def add_habit():
     storage.save_data(data)
     return jsonify(new_habit), 201
 
+@app.route('/api/habits/<habit_id>', methods=['DELETE'])
+def delete_habit(habit_id):
+    data = storage.load_data()
+    data['habits'] = [h for h in data['habits'] if h['id'] != habit_id]
+    if habit_id in data['completions']:
+        del data['completions'][habit_id]
+    storage.save_data(data)
+    return jsonify({"status": "success"}), 200
+
 @app.route('/api/habits/<habit_id>/complete', methods=['POST'])
 def complete_habit(habit_id):
     data = storage.load_data()
@@ -73,6 +90,20 @@ def complete_habit(habit_id):
         return jsonify({"status": "success", "message": "Habit completed for today"}), 200
     
     return jsonify({"status": "error", "message": "Already completed"}), 400
+
+@app.route('/api/exercises', methods=['GET'])
+def get_exercises():
+    return jsonify(HOME_EXERCISES)
+
+@app.route('/api/profile', methods=['GET'])
+def get_profile():
+    data = storage.load_data()
+    total_habits = len(data['habits'])
+    total_completions = sum(len(c) for c in data['completions'].values())
+    return jsonify({
+        "total_habits": total_habits,
+        "total_completions": total_completions
+    })
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
