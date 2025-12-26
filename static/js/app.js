@@ -80,13 +80,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const recipeContainer = document.getElementById('recipes-container');
         if (recipeContainer) {
             recipeContainer.innerHTML = recipes.map(r => `
-                <div class="card" style="background:rgba(99,102,241,0.1)">
-                    <h3 style="margin:0">${r.name}</h3>
-                    <div style="margin: 10px 0;">
-                        <span class="badge-pro" style="background:var(--success)">${r.time}</span>
-                        <span class="badge-pro">${r.goal}</span>
+                <div class="card recipe-card-mini" style="background:rgba(99,102,241,0.1); cursor:pointer;" onclick="this.classList.toggle('expanded')">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <h3 style="margin:0; font-size:1.1rem; color:var(--text);">${r.name}</h3>
+                        <i class="fas fa-chevron-down" style="font-size:0.8rem; color:var(--text-light);"></i>
                     </div>
-                    <p class="text-light">${r.desc}</p>
+                    <div class="recipe-details" style="display:none; margin-top:15px; border-top:1px solid rgba(255,255,255,0.05); padding-top:10px;">
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge-pro" style="background:var(--success)">${r.time}</span>
+                            <span class="badge-pro">${r.goal}</span>
+                        </div>
+                        <p class="text-light" style="font-size:0.9rem; margin:0;">${r.desc}</p>
+                    </div>
                 </div>
             `).join('');
         }
