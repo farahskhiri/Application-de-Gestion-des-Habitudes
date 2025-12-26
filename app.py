@@ -45,12 +45,25 @@ HOME_EXERCISES = [
 ]
 
 RECIPES = [
-    {"name": "Salade Quinoa", "time": "15 min", "goal": "Santé", "desc": "Frais et nutritif"},
-    {"name": "Smoothie Vert", "time": "5 min", "goal": "Energie", "desc": "Boost vitaminé"},
-    {"name": "Poulet Grillé", "time": "20 min", "goal": "Muscle", "desc": "Riche en protéines"},
-    {"name": "Avocado Toast", "time": "10 min", "goal": "Santé", "desc": "Simple et délicieux"},
-    {"name": "Omelette Légère", "time": "12 min", "goal": "Energie", "desc": "Riche en fer et vitamines"}
+    {"name": "Salade Quinoa", "time": "15 min", "goal": "Santé", "desc": "Frais et nutritif : Quinoa, concombres, tomates cerises et feta."},
+    {"name": "Smoothie Vert", "time": "5 min", "goal": "Energie", "desc": "Boost vitaminé : Épinards, pomme verte, gingembre et eau de coco."},
+    {"name": "Poulet Grillé", "time": "20 min", "goal": "Muscle", "desc": "Riche en protéines : Filet de poulet aux herbes de Provence et haricots verts."},
+    {"name": "Avocado Toast", "time": "10 min", "goal": "Santé", "desc": "Simple et délicieux : Pain complet, avocat écrasé, œuf poché et piment."},
+    {"name": "Omelette Légère", "time": "12 min", "goal": "Energie", "desc": "Riche en fer : 3 œufs, pousses d'épinards et champignons de Paris."},
+    {"name": "Bol d'Avoine", "time": "8 min", "goal": "Santé", "desc": "Petit-déjeuner parfait : Flocons d'avoine, lait d'amande, baies et miel."},
+    {"name": "Saumon Vapeur", "time": "15 min", "goal": "Muscle", "desc": "Oméga-3 essentiels : Pavé de saumon, brocolis et riz complet."}
 ]
+
+HELP_TIPS = [
+    {"title": "Hydratation", "text": "Boire 2L d'eau par jour améliore la concentration et l'énergie."},
+    {"title": "Sommeil", "text": "Dormir 7-8h est crucial pour la récupération musculaire et mentale."},
+    {"title": "Consistance", "text": "Mieux vaut 10 min par jour que 2h une fois par semaine."},
+    {"title": "Médicaments", "text": "Prenez vos médicaments à heures fixes pour maximiser l'efficacité."}
+]
+
+@app.route('/api/help', methods=['GET'])
+def get_help():
+    return jsonify(HELP_TIPS)
 
 @app.route('/api/meds', methods=['GET', 'POST', 'DELETE'])
 def manage_meds():

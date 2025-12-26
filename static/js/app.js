@@ -34,6 +34,21 @@ document.addEventListener('DOMContentLoaded', () => {
         if (viewName === 'stats') loadGlobalStats();
         if (viewName === 'nutrition') loadNutrition();
         if (viewName === 'meds') loadMeds();
+        if (viewName === 'help') loadHelp();
+    };
+
+    const loadHelp = async () => {
+        const res = await fetch('/api/help');
+        const tips = await res.json();
+        const container = document.getElementById('help-container');
+        if (!container) return;
+        
+        container.innerHTML = tips.map(tip => `
+            <div class="card" style="background:rgba(99,102,241,0.05); border-color:var(--primary)">
+                <h3 style="margin:0; color:var(--primary)"><i class="fas fa-lightbulb"></i> ${tip.title}</h3>
+                <p class="text-light" style="margin-top:10px">${tip.text}</p>
+            </div>
+        `).join('');
     };
 
     let timerInterval;

@@ -46,6 +46,9 @@
         <button onclick="showView('meds')" class="nav-btn" id="nav-meds">
             <i class="fas fa-pills"></i> Santé
         </button>
+        <button onclick="showView('help')" class="nav-btn" id="nav-help">
+            <i class="fas fa-question-circle"></i> Aide & Conseils
+        </button>
         <button onclick="showView('profile')" class="nav-btn" id="nav-profile">
             <i class="fas fa-user-tie"></i> Profil Pro
         </button>
@@ -135,6 +138,15 @@
             </section>
 
             <div id="meds-container" class="grid-container"></div>
+        </div>
+
+        <!-- Vue Aide -->
+        <div id="view-help" class="view">
+            <header>
+                <h1>Centre d'Aide</h1>
+                <p class="text-light">Conseils et astuces pour une vie meilleure.</p>
+            </header>
+            <div id="help-container" class="grid-container"></div>
         </div>
 
         <!-- Vue Profil -->
