@@ -93,18 +93,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Load Nutrition Tips
         const resTips = await fetch('/api/nutrition-tips');
-        const tips = await resTips.json();
-        const tipsContainer = document.getElementById('nutrition-tips-container');
-        if (tipsContainer) {
-            tipsContainer.innerHTML = tips.map(tip => `
-                <div class="card" style="background:rgba(99,102,241,0.05); border-color:var(--primary); padding: 20px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                        <h4 style="margin:0; color:var(--primary)">${tip.title}</h4>
-                        <span class="badge-pro" style="font-size:0.7rem;">${tip.category}</span>
+        if (resTips.ok) {
+            const tips = await resTips.json();
+            const tipsContainer = document.getElementById('nutrition-tips-container');
+            if (tipsContainer) {
+                tipsContainer.innerHTML = tips.map(tip => `
+                    <div class="card" style="background:rgba(99,102,241,0.05); border-color:var(--primary); padding: 20px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <h4 style="margin:0; color:var(--primary)">${tip.title}</h4>
+                            <span class="badge-pro" style="font-size:0.7rem;">${tip.category}</span>
+                        </div>
+                        <p class="text-light" style="margin:0; font-size:0.9rem;">${tip.text}</p>
                     </div>
-                    <p class="text-light" style="margin:0; font-size:0.9rem;">${tip.text}</p>
-                </div>
-            `).join('');
+                `).join('');
+            }
+        }
+
+        // Load Daily Meals
+        const resDaily = await fetch('/api/daily-meals');
+        if (resDaily.ok) {
+            const dailyMeals = await resDaily.json();
+            const dailyContainer = document.getElementById('daily-meals-container');
+            if (dailyContainer) {
+                dailyContainer.innerHTML = dailyMeals.map(cat => `
+                    <div class="card" style="background:rgba(99,102,241,0.08); border-color:rgba(99,102,241,0.2);">
+                        <h3 style="margin:0 0 15px 0; color:var(--accent); font-size:1.1rem;">${cat.category}</h3>
+                        <div style="display:grid; gap:10px;">
+                            ${cat.items.map(item => `
+                                <div style="padding:10px; background:rgba(255,255,255,0.03); border-radius:10px;">
+                                    <div style="font-weight:600; font-size:0.9rem;">${item.name}</div>
+                                    <div style="font-size:0.8rem; color:var(--text-light);">${item.desc}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            }
         }
     };
 

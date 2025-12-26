@@ -67,9 +67,34 @@ NUTRITION_TIPS = [
     {"category": "Profil 🌱", "title": "Conseils personnalisés", "text": "Écoutez vos signaux de faim et adaptez vos apports selon votre activité réelle."}
 ]
 
-@app.route('/api/nutrition-tips', methods=['GET'])
-def get_nutrition_tips():
-    return jsonify(NUTRITION_TIPS)
+DAILY_MEALS = [
+    {"category": "🍳 Petit-déjeuner (5–10 min)", "items": [
+        {"name": "🥚 Omelette express", "desc": "Œufs + fromage frais + pain"},
+        {"name": "🥣 Yaourt & fruits", "desc": "Yaourt nature + banane / pomme + avoine"},
+        {"name": "🍞 Toast healthy", "desc": "Pain toasté + beurre de cacahuète ou fromage"},
+        {"name": "🍌 Smoothie rapide", "desc": "Lait ou yaourt + banane + dattes"}
+    ]},
+    {"category": "🥗 Déjeuner / Dîner (10–15 min)", "items": [
+        {"name": "🍗 Poulet grillé rapide", "desc": "Poulet + salade + pain"},
+        {"name": "🍝 Pâtes au thon", "desc": "Pâtes + thon + tomate"},
+        {"name": "🌯 Wrap express", "desc": "Galette + œuf ou poulet + légumes"},
+        {"name": "🥚 Œufs brouillés", "desc": "Œufs + légumes sautés"}
+    ]},
+    {"category": "🍎 Snacks Healthy (5 min)", "items": [
+        {"name": "🍏 Fruit + amandes", "desc": "Simple et efficace"},
+        {"name": "🥪 Mini sandwich", "desc": "Pain + fromage ou thon"},
+        {"name": "🥛 Milkshake simple", "desc": "Lait + banane"},
+        {"name": "🧀 Fromage + pain", "desc": "Classique healthy"}
+    ]},
+    {"category": "🏋️ Avant / Après Sport", "items": [
+        {"name": "⚡ Avant sport", "desc": "Banane, dattes, toast"},
+        {"name": "💪 Après sport", "desc": "Œufs, yaourt, poulet"}
+    ]}
+]
+
+@app.route('/api/daily-meals', methods=['GET'])
+def get_daily_meals():
+    return jsonify(DAILY_MEALS)
 
 
 @app.route('/api/help', methods=['GET'])
