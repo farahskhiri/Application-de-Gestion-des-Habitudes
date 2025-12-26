@@ -55,16 +55,16 @@ RECIPES = [
 ]
 
 NUTRITION_TIPS = [
-    {"category": "Assiette 🍽️", "title": "Équilibre idéal", "text": "1/2 légumes, 1/4 protéines, 1/4 glucides."},
-    {"category": "Hydratation 💧", "title": "Eau & Rappels", "text": "2L/jour. Un verre au réveil et avant chaque repas."},
-    {"category": "Timing ⏰", "title": "Rythme idéal", "text": "Glucides 2h avant le sport, protéines 1h après."},
-    {"category": "Snacks 🍎", "title": "Alternatives", "text": "Amandes ou fruits au lieu des snacks industriels."},
-    {"category": "Alertes ⚠️", "title": "À éviter", "text": "Sucre ajouté, sauter des repas, grignotage tardif."},
-    {"category": "Objectifs 🔥", "title": "Stratégie", "text": "Perte: déficit. Muscle: surplus protéiné."},
-    {"category": "Sport 🏋️", "title": "Récupération", "text": "Banane avant, œuf ou poulet après séance."},
-    {"category": "Portions 🧂", "title": "Mesure visuelle", "text": "Paume = protéines, Poing = légumes."},
-    {"category": "Calories 📊", "title": "Focus Qualité", "text": "Privilégiez la densité nutritionnelle au calcul."},
-    {"category": "Profil 🌱", "title": "Personnalisé", "text": "Adaptez vos apports selon votre activité réelle."}
+    {"category": "Assiette 🍽️", "title": "Assiette équilibrée", "text": "Répartition idéale : 1/2 légumes, 1/4 protéines, 1/4 glucides et bonnes graisses."},
+    {"category": "Hydratation 💧", "title": "Hydratation", "text": "Buvez au moins 2L d'eau par jour. Rappels : un verre au réveil et avant chaque repas."},
+    {"category": "Timing ⏰", "title": "Timing des repas", "text": "Glucides complexes 2-3h avant le sport. Protéines et glucides simples 30-60 min après."},
+    {"category": "Snacks 🍎", "title": "Choix de snacks sains", "text": "Amandes, fruits frais ou yaourt nature au lieu de produits industriels."},
+    {"category": "Alertes ⚠️", "title": "Erreurs courantes", "text": "Sauter les repas ralentit le métabolisme. Évitez l'excès de sucre et le grignotage tardif."},
+    {"category": "Objectifs 🔥", "title": "Nutrition par objectif", "text": "Perte: déficit léger. Muscle: surplus protéiné. Maintien: équilibre calorique."},
+    {"category": "Sport 🏋️", "title": "Avant / Après sport", "text": "Énergie avant (banane), récupération après (poulet, poisson ou légumineuses)."},
+    {"category": "Portions 🧂", "title": "Contrôle des portions", "text": "Main = repère. Paume pour protéines, poing pour légumes, pouce pour graisses."},
+    {"category": "Calories 📊", "title": "Calories simplifiées", "text": "Focus sur la densité nutritionnelle plutôt que le comptage obsessionnel."},
+    {"category": "Profil 🌱", "title": "Conseils personnalisés", "text": "Écoutez vos signaux de faim et adaptez vos apports selon votre activité réelle."}
 ]
 
 @app.route('/api/nutrition-tips', methods=['GET'])
