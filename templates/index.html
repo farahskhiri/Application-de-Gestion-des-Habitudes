@@ -38,7 +38,13 @@
             <i class="fas fa-chart-pie"></i> Statistiques
         </button>
         <button onclick="showView('exercises')" class="nav-btn" id="nav-exercises">
-            <i class="fas fa-dumbbell"></i> Coaching Vidéo
+            <i class="fas fa-dumbbell"></i> Sport
+        </button>
+        <button onclick="showView('nutrition')" class="nav-btn" id="nav-nutrition">
+            <i class="fas fa-apple-alt"></i> Nutrition
+        </button>
+        <button onclick="showView('meds')" class="nav-btn" id="nav-meds">
+            <i class="fas fa-pills"></i> Santé
         </button>
         <button onclick="showView('profile')" class="nav-btn" id="nav-profile">
             <i class="fas fa-user-tie"></i> Profil Pro
@@ -93,10 +99,31 @@
         <!-- Vue Exercices -->
         <div id="view-exercises" class="view">
             <header>
-                <h1>Zone d'Entraînement</h1>
-                <p class="text-light">Suivez les démonstrations vidéo pour un maximum de résultats.</p>
+                <h1>Zone Sportive</h1>
+                <div id="timer-display" class="card" style="margin-bottom: 20px; text-align: center; font-size: 2rem; border-color: var(--accent);">
+                    ⏱️ <span id="timer-time">00:00</span>
+                    <button onclick="toggleTimer()" class="btn-icon" id="timer-btn"><i class="fas fa-play"></i></button>
+                </div>
             </header>
             <div id="exercises-container" class="grid-container"></div>
+        </div>
+
+        <!-- Vue Nutrition -->
+        <div id="view-nutrition" class="view">
+            <header>
+                <h1>Alimentation Saine</h1>
+                <p class="text-light">Recettes rapides et conseils nutritionnels.</p>
+            </header>
+            <div id="recipes-container" class="grid-container"></div>
+        </div>
+
+        <!-- Vue Santé -->
+        <div id="view-meds" class="view">
+            <header>
+                <h1>Gestion Santé</h1>
+                <p class="text-light">Suivi des médicaments et rappels.</p>
+            </header>
+            <div id="meds-container" class="grid-container"></div>
         </div>
 
         <!-- Vue Profil -->

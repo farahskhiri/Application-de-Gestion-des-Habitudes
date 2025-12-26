@@ -32,6 +32,54 @@ document.addEventListener('DOMContentLoaded', () => {
         if (viewName === 'profile') loadProfile();
         if (viewName === 'habits') loadHabits();
         if (viewName === 'stats') loadGlobalStats();
+        if (viewName === 'nutrition') loadNutrition();
+        if (viewName === 'meds') loadMeds();
+    };
+
+    let timerInterval;
+    let seconds = 0;
+    window.toggleTimer = () => {
+        const btn = document.getElementById('timer-btn');
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.innerHTML = '<i class="fas fa-play"></i>';
+        } else {
+            timerInterval = setInterval(() => {
+                seconds++;
+                const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+                const secs = (seconds % 60).toString().padStart(2, '0');
+                document.getElementById('timer-time').textContent = `${mins}:${secs}`;
+            }, 1000);
+            btn.innerHTML = '<i class="fas fa-pause"></i>';
+        }
+    };
+
+    const loadNutrition = async () => {
+        const res = await fetch('/api/recipes');
+        const recipes = await res.json();
+        document.getElementById('recipes-container').innerHTML = recipes.map(r => `
+            <div class="card" style="background:rgba(99,102,241,0.1)">
+                <h3 style="margin:0">${r.name}</h3>
+                <div style="margin: 10px 0;">
+                    <span class="badge-pro" style="background:var(--success)">${r.time}</span>
+                    <span class="badge-pro">${r.goal}</span>
+                </div>
+                <p class="text-light">${r.desc}</p>
+            </div>
+        `).join('');
+    };
+
+    const loadMeds = async () => {
+        const res = await fetch('/api/meds');
+        const meds = await res.json();
+        document.getElementById('meds-container').innerHTML = meds.map(m => `
+            <div class="card" style="background:rgba(244,63,94,0.1); border-color:var(--danger)">
+                <h3 style="margin:0">💊 ${m.name}</h3>
+                <p style="margin:5px 0">Posologie: ${m.dosage}</p>
+                <p style="color:var(--accent)"><i class="fas fa-clock"></i> Rappel: ${m.time}</p>
+            </div>
+        `).join('');
     };
 
     const loadGlobalStats = async () => {
@@ -96,6 +144,10 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="exercise-card card">
                 <div style="font-size: 3rem; margin-bottom: 15px;">${ex.icon}</div>
                 <h3>${ex.name}</h3>
+                <div style="margin-bottom:10px">
+                    <span class="badge-pro" style="background:rgba(255,255,255,0.1)">${ex.category}</span>
+                    <span class="badge-pro" style="background:var(--accent); color:var(--bg)">${ex.level}</span>
+                </div>
                 <p style="color:var(--text-light); margin-bottom: 15px;">${ex.desc}</p>
                 <div style="border-radius: 15px; overflow: hidden; background: #000;">
                     <iframe width="100%" height="180" src="${ex.video}" frameborder="0" allowfullscreen></iframe>

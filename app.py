@@ -38,11 +38,30 @@ def get_global_stats():
     })
 
 HOME_EXERCISES = [
-    {"name": "Pompes", "desc": "3 séries de 10", "icon": "💪", "video": "https://www.youtube.com/embed/IODxDxX7oi4"},
-    {"name": "Squats", "desc": "3 séries de 15", "icon": "🦵", "video": "https://www.youtube.com/embed/aclHkVaku9U"},
-    {"name": "Planche", "desc": "3 x 30 secondes", "icon": "🧘", "video": "https://www.youtube.com/embed/ASVnJTKGPb8"},
-    {"name": "Fentes", "desc": "2 séries de 12", "icon": "🏃", "video": "https://www.youtube.com/embed/L8XN_m_rOEc"}
+    {"name": "Pompes", "desc": "3 séries de 10", "icon": "💪", "video": "https://www.youtube.com/embed/IODxDxX7oi4", "category": "Force", "level": "Débutant"},
+    {"name": "Squats", "desc": "3 séries de 15", "icon": "🦵", "video": "https://www.youtube.com/embed/aclHkVaku9U", "category": "Jambes", "level": "Débutant"},
+    {"name": "Planche", "desc": "3 x 30 secondes", "icon": "🧘", "video": "https://www.youtube.com/embed/ASVnJTKGPb8", "category": "Gainage", "level": "Intermédiaire"},
+    {"name": "Fentes", "desc": "2 séries de 12", "icon": "🏃", "video": "https://www.youtube.com/embed/L8XN_m_rOEc", "category": "Jambes", "level": "Débutant"}
 ]
+
+RECIPES = [
+    {"name": "Salade Quinoa", "time": "15 min", "goal": "Santé", "desc": "Frais et nutritif"},
+    {"name": "Smoothie Vert", "time": "5 min", "goal": "Energie", "desc": "Boost vitaminé"},
+    {"name": "Poulet Grillé", "time": "20 min", "goal": "Muscle", "desc": "Riche en protéines"}
+]
+
+MEDS = [
+    {"name": "Vitamines", "dosage": "1 gélule", "time": "08:00"},
+    {"name": "Magnésium", "dosage": "1 sachet", "time": "20:00"}
+]
+
+@app.route('/api/recipes', methods=['GET'])
+def get_recipes():
+    return jsonify(RECIPES)
+
+@app.route('/api/meds', methods=['GET'])
+def get_meds():
+    return jsonify(MEDS)
 
 def ensure_default_habits():
     data = storage.load_data()
