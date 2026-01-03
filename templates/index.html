@@ -96,6 +96,36 @@
                     <span class="stat-value" id="stat-avg-rate">0%</span>
                     <span class="stat-label">Taux de Réussite Mensuel</span>
                 </div>
+                <div id="history-modal" class="modal">
+  <!-- MODAL HISTORIQUE -->
+
+<div id="history-modal" class="modal">
+    <div class="modal-content card">
+        <span class="close-modal">&times;</span>
+
+        <h2 id="modal-habit-name">Historique</h2>
+
+        <div id="calendar-grid" class="calendar-grid"></div>
+
+        <p id="day-history" style="margin-top:15px; text-align:center;"></p>
+    </div>
+</div>
+
+
+        <!-- calendrier -->
+        <div id="calendar-grid" class="calendar-grid"></div>
+
+        <!-- texte historique du jour -->
+        <p id="day-history" style="margin-top:15px; text-align:center;"></p>
+    </div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
             </div>
         </div>
 
@@ -112,23 +142,22 @@
         </div>
 
         <!-- Vue Nutrition -->
-        <div id="view-nutrition" class="view">
-            <header>
-                <h1>Alimentation Saine</h1>
-                <p class="text-light">Recettes rapides et conseils nutritionnels.</p>
-            </header>
-            
-            <h2 style="margin-top: 30px;"><i class="fas fa-lightbulb"></i> Conseils & Aides</h2>
-            <div id="nutrition-tips-container" class="grid-container" style="margin-bottom: 40px;"></div>
+<div id="view-nutrition" class="view">
+    <header>
+        <h1>Alimentation Saine</h1>
+        <p class="text-light">Recettes rapides et conseils nutritionnels.</p>
+    </header>
+    
+    <h2 style="margin-top: 30px;"><i class="fas fa-lightbulb"></i> Conseils & Aides</h2>
+    <div id="nutrition-tips-container" class="grid-container" style="margin-bottom: 40px;"></div>
 
-            <h2><i class="fas fa-utensils"></i> Recettes Pro</h2>
-            <div id="recipes-container" class="grid-container" style="margin-bottom: 40px;"></div>
+    <h2><i class="fas fa-utensils"></i> Recettes Pro</h2>
+    <div id="recipes-container" class="grid-container" style="margin-bottom: 40px;"></div>
 
-            <h2><i class="fas fa-clock"></i> Idées de repas express pour ta journée</h2>
-            <div id="daily-meals-container" class="grid-container"></div>
-        </div>
+    <h2><i class="fas fa-clock"></i> Idées de repas express pour ta journée</h2>
+    <div id="daily-meals-container" class="grid-container"></div>
+</div>
 
-        <!-- Vue Santé -->
         <div id="view-meds" class="view">
             <header>
                 <h1>Gestion Santé</h1>
@@ -212,7 +241,24 @@
             <div id="calendar-grid" class="calendar-grid"></div>
         </div>
     </div>
+    <i class="fas fa-heart favorite-btn"
+   onclick="toggleFavorite(event, '${r.name}')">
+</i>
+
 
     <script src="/static/js/app.js"></script>
+    <!-- Vue Favorites -->
+<div id="view-favorites" class="view">
+    <header>
+        <h1>❤️ Mes Favoris</h1>
+        <p class="text-light">Recettes que tu as aimées</p>
+    </header>
+
+    <div id="favorites-container" class="grid-container"></div>
+</div><button id="nav-favorites" class="nav-btn" onclick="showView('favorites')">
+    <i class="fas fa-heart"></i>
+    Favoris
+</button>
+
 </body>
 </html>

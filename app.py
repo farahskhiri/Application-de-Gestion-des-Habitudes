@@ -241,6 +241,62 @@ def profile():
         "total_habits": total_habits,
         "total_completions": total_completions
     })
+# ---------------- Recettes avancées ---------------- #
+
+@app.route('/api/recipes', methods=['GET'])
+def get_recipes():
+    return jsonify(RECIPES)
+
+# ❤️ Favoris recettes
+@app.route('/api/recipes/favorite/<name>', methods=['POST'])
+def toggle_recipe_favorite(name):
+    data = storage.load_data()
+    data.setdefault('favorites', [])
+
+    if name in data['favorites']:
+        data['favorites'].remove(name)
+        status = "removed"
+    else:
+        data['favorites'].append(name)
+        status = "added"
+
+    storage.save_data(data)
+    return jsonify({"status": status, "favorites": data['favorites']})
+
+# ✔️ Consommée aujourd'hui
+@app.route('/api/recipes/consume', methods=['POST'])
+def consume_recipe():
+    data = storage.load_data()
+    today = datetime.now().strftime('%Y-%m-%d')
+    recipe = request.json
+
+    data.setdefault('meals_log', {})
+    data['meals_log'].setdefault(today, [])
+
+    # éviter doublon
+    if recipe['name'] not in [r['name'] for r in data['meals_log'][today]]:
+        data['meals_log'][today].append(recipe)
+
+    storage.save_data(data)
+    return jsonify({"status": "consumed", "today_meals": data['meals_log'][today]})
+
+# 📊 Stats nutrition journalières
+@app.route('/api/recipes/stats', methods=['GET'])
+def recipes_stats():
+    data = storage.load_data()
+    today = datetime.now().strftime('%Y-%m-%d')
+    meals_today = data.get('meals_log', {}).get(today, [])
+    goals = list(set(m.get('goal', '') for m in meals_today))
+    return jsonify({
+        "meals_today": len(meals_today),
+        "goals": goals
+    })
+
+# ⭐ Récupérer la liste des favoris
+@app.route('/api/recipes/favorites', methods=['GET'])
+def get_favorite_recipes():
+    data = storage.load_data()
+    return jsonify(data.get('favorites', []))
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)

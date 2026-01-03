@@ -1,35 +1,33 @@
 {
     "habits": [
         {
-            "id": "65882a6c",
-            "name": "tapis",
-            "description": "",
-            "goal": "60",
-            "created_at": "2025-12-26"
-        },
-        {
-            "id": "776564cb",
-            "name": "tapis",
-            "description": "",
-            "goal": "60",
-            "created_at": "2025-12-26"
-        },
-        {
             "id": "4d965bb4",
             "name": "yoga",
             "description": "",
             "goal": "30",
             "created_at": "2025-12-26"
+        },
+        {
+            "id": "703ff3ed",
+            "name": "tapis",
+            "goal": "30",
+            "created_at": "2025-12-26"
+        },
+        {
+            "id": "9845aea5",
+            "name": "sport",
+            "goal": "60",
+            "created_at": "2025-12-27"
         }
     ],
     "completions": {
-        "776564cb": [],
-        "65882a6c": [],
-        "4d965bb4": []
+        "4d965bb4": [],
+        "703ff3ed": [],
+        "9845aea5": []
     },
     "user": {
         "name": "farah",
-        "email": "",
+        "email": "farahskhiri30@gmail.com",
         "phone": "",
         "role": "Membre Pro"
     },

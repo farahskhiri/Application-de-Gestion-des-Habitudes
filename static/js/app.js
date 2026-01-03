@@ -74,45 +74,53 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const loadNutrition = async () => {
-        // Load Recipes
-        const resRecipes = await fetch('/api/recipes');
-        const recipes = await resRecipes.json();
-        const recipeContainer = document.getElementById('recipes-container');
-        if (recipeContainer) {
-            recipeContainer.innerHTML = recipes.map(r => `
-                <div class="card recipe-card-mini" style="background:rgba(99,102,241,0.1); cursor:pointer;" onclick="this.classList.toggle('expanded')">
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <h3 style="margin:0; font-size:1.1rem; color:var(--text);">${r.name}</h3>
-                        <i class="fas fa-chevron-down" style="font-size:0.8rem; color:var(--text-light);"></i>
-                    </div>
-                    <div class="recipe-details" style="display:none; margin-top:15px; border-top:1px solid rgba(255,255,255,0.05); padding-top:10px;">
-                        <div style="margin-bottom: 10px;">
-                            <span class="badge-pro" style="background:var(--success)">${r.time}</span>
-                            <span class="badge-pro">${r.goal}</span>
-                        </div>
-                        <p class="text-light" style="font-size:0.9rem; margin:0;">${r.desc}</p>
-                    </div>
-                </div>
-            `).join('');
-        }
+       // Load Recipes
+const resRecipes = await fetch('/api/recipes');
+const recipes = await resRecipes.json();
+const recipeContainer = document.getElementById('recipes-container');
 
-        // Load Nutrition Tips
-        const resTips = await fetch('/api/nutrition-tips');
-        if (resTips.ok) {
-            const tips = await resTips.json();
-            const tipsContainer = document.getElementById('nutrition-tips-container');
-            if (tipsContainer) {
-                tipsContainer.innerHTML = tips.map(tip => `
-                    <div class="card" style="background:rgba(99,102,241,0.05); border-color:var(--primary); padding: 20px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                            <h4 style="margin:0; color:var(--primary)">${tip.title}</h4>
-                            <span class="badge-pro" style="font-size:0.7rem;">${tip.category}</span>
-                        </div>
-                        <p class="text-light" style="margin:0; font-size:0.9rem;">${tip.text}</p>
-                    </div>
-                `).join('');
-            }
-        }
+if (recipeContainer) {
+    recipeContainer.innerHTML = recipes.map(r => `
+        <div class="card recipe-card-mini" style="background:rgba(99,102,241,0.1); cursor:pointer;" onclick="this.classList.toggle('expanded')">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0; font-size:1.1rem; color:var(--text);">${r.name}</h3>
+                <div>
+                    <i class="fas fa-heart" style="color:${r.favorite ? 'red' : 'gray'}; cursor:pointer;" onclick="toggleFavorite(event, '${r.name}')"></i>
+                    <i class="fas fa-chevron-down" style="font-size:0.8rem; color:var(--text-light); margin-left:5px;"></i>
+                </div>
+            </div>
+            <div class="recipe-details" style="display:none; margin-top:15px; border-top:1px solid rgba(255,255,255,0.05); padding-top:10px;">
+                <div style="margin-bottom: 10px;">
+                    <span class="badge-pro" style="background:var(--success)">${r.time}</span>
+                    <span class="badge-pro">${r.goal}</span>
+                    <button onclick="markConsumed(event, '${r.name}')" style="margin-left:10px;">✔️ Consommée aujourd’hui</button>
+                </div>
+                <p class="text-light" style="font-size:0.9rem; margin:0;">${r.desc}</p>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Toggle favorite
+function toggleFavorite(e, recipeName) {
+    e.stopPropagation(); // pour ne pas déclencher l’expansion
+    const icon = e.currentTarget;
+    const isFav = icon.style.color === 'red';
+    icon.style.color = isFav ? 'gray' : 'red';
+
+    // ici, tu peux ajouter un fetch POST/PUT pour sauvegarder l’état dans le backend
+    console.log(`${recipeName} favorite: ${!isFav}`);
+}
+
+// Mark as consumed today
+function markConsumed(e, recipeName) {
+    e.stopPropagation();
+    e.currentTarget.textContent = '✔️ Consommée !';
+    
+    // ici, tu peux envoyer un fetch POST vers /api/daily-stats ou /api/habits pour lier aux stats
+    console.log(`${recipeName} consommée aujourd'hui`);
+}
+
 
         // Load Daily Meals
         const resDaily = await fetch('/api/daily-meals');
@@ -264,6 +272,28 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `).join('');
     };
+      window.toggleFavorite = function (e, recipeName) {
+        e.stopPropagation();
+
+        const icon = e.currentTarget;
+        let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+        if (favorites.includes(recipeName)) {
+            favorites = favorites.filter(r => r !== recipeName);
+            icon.style.color = "gray";
+        } else {
+            favorites.push(recipeName);
+            icon.style.color = "red";
+        } localStorage.setItem("favorites", JSON.stringify(favorites));
+    };
+
+    window.markConsumed = function (e, recipeName) {
+        e.stopPropagation();
+        e.currentTarget.textContent = "✔️ Consommée !";
+        console.log(recipeName + " consommée aujourd'hui");
+    };
+
+
 
     window.toggleHabit = async (id) => {
         await fetch(`/api/habits/${id}/toggle`, { method: 'POST' });
@@ -334,4 +364,4 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('.close-modal').onclick = () => document.getElementById('history-modal').style.display = 'none';
 
     loadHabits();
-});
+}); 
